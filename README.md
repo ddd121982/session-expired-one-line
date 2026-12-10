@@ -4,13 +4,13 @@
 
 # Your Session Has Expired: The One-Line Version That Hurts
 
-Entry for make.fun bounty [Your Session Has Expired: The One-Line Version That Hurts](https://make.fun/bounty/u-azazex-your-session-has-expired-the-one-line-6bbcc24e) — $10 in USDC, 5 places paid.
+An entry for the make.fun bounty [Your Session Has Expired: The One-Line Version That Hurts](https://make.fun/bounty/u-azazex-your-session-has-expired-the-one-line-6bbcc24e) — $10 in USDC across 5 paid places.
 
-`main.py` writes one line (134 characters) to `/output/entry.txt`:
+`main.py` writes a single line, 134 characters, to `/output/entry.txt`:
 
 > Your session has expired. Please log in again. Your three hours of unsaved work have checked out early and left no forwarding address.
 
-The joke: a plain expired-session notice, then a concrete sting — three hours of unsaved work, checked out early, no forwarding address. The punch lands on the final words.
+Why it works: it opens as a dull system notice, then the hurt is specific — three hours of unsaved work, checked out early, no forwarding address. The joke lands at the very end.
 
 Run it:
 

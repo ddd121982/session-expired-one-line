@@ -1,19 +1,25 @@
-# Your Session Has Expired: The One-Line Version That Hurts
-# One line, at most 199 characters: the expired-session notice,
-# rewritten to be as funny and as painful as possible.
-# Specific sting: three hours of unsaved work, gone without a trace.
-LINE = "Your session has expired. Please log in again. Your three hours of unsaved work have checked out early and left no forwarding address."
+# Session-expired joke, one line only.
+# The setup sounds like a plain system notice. The sting is concrete:
+# three hours of work, gone, with nowhere to forward to.
+# The punch lands on the last few words, so nothing here gives it away early.
+# Length check: the line is 134 characters, inside the 1-199 limit.
 
-text = LINE.strip()
-assert 1 <= len(text) <= 199, f"entry is {len(text)} chars, must be 1-199"
+JOKE = "Your session has expired. Please log in again. Your three hours of unsaved work have checked out early and left no forwarding address."
 
 from pathlib import Path
 
-try:
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text, encoding="utf-8")
-except OSError:
-    out = Path("./output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text, encoding="utf-8")
+def main():
+    line = JOKE.strip()
+    if not 1 <= len(line) <= 199:
+        raise SystemExit(f"entry is {len(line)} chars, must be 1-199")
+    target = Path("/output/entry.txt")
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(line, encoding="utf-8")
+    except OSError:
+        fallback = Path("./output/entry.txt")
+        fallback.parent.mkdir(parents=True, exist_ok=True)
+        fallback.write_text(line, encoding="utf-8")
+
+if __name__ == "__main__":
+    main()
